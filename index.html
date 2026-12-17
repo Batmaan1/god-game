@@ -5,7 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
+<meta name="google-site-verification" content="YduNtxV0mwJeNB4aIEag-DhHjO5eudTzeoHmG7GKm58" />
+<meta name="description" content="GOD GAME مرجع معرفی، بررسی و امتیازدهی بازی‌های ویدیویی. بازی موردعلاقه‌ات را پیدا کن.">
+<meta name="robots" content="index, follow">
 <title>GOD GAME PRO | دنیای بازی</title>
+
 <style>
 :root {
   --bg:#09090d;
@@ -106,6 +110,7 @@ footer{
   color:var(--muted);padding:25px;margin-top:40px;
 }
 .notice{padding:12px;background:#30202a;border-radius:9px;color:#ffabb5}
+hr{border-color:var(--border)}
 @media(max-width:650px){
   .controls{grid-template-columns:1fr}
   .nav{justify-content:center}
@@ -146,15 +151,21 @@ footer{
       <input id="search" placeholder="نام بازی را جست‌وجو کن..." oninput="renderGames()">
       <select id="genre" onchange="renderGames()">
         <option value="">همه سبک‌ها</option>
-        <option>اکشن</option><option>ماجراجویی</option>
-        <option>ورزشی</option><option>نقش‌آفرینی</option>
-        <option>شبیه‌سازی</option><option>بقا</option>
-        <option>بتل رویال</option><option>استراتژی</option>
+        <option>اکشن</option>
+        <option>ماجراجویی</option>
+        <option>ورزشی</option>
+        <option>نقش‌آفرینی</option>
+        <option>شبیه‌سازی</option>
+        <option>بقا</option>
+        <option>بتل رویال</option>
+        <option>استراتژی</option>
       </select>
       <select id="platform" onchange="renderGames()">
         <option value="">همه پلتفرم‌ها</option>
-        <option>PC</option><option>PlayStation</option>
-        <option>Xbox</option><option>Mobile</option>
+        <option>PC</option>
+        <option>PlayStation</option>
+        <option>Xbox</option>
+        <option>Mobile</option>
         <option>Nintendo</option>
       </select>
     </div>
@@ -212,24 +223,26 @@ let favorites=load("gg_favorites",[]);
 let reviews=load("gg_reviews",{});
 let user=load("gg_user",null);
 let language="fa";
-let currentGame=null;
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+
 function showSection(id){
  ["home","detail","favorites","profile","admin"].forEach(x=>{
   document.getElementById(x).classList.toggle("hidden",x!==id);
  });
  window.scrollTo(0,0);
 }
+
 function goHome(){
  history.pushState(null,"",location.pathname);
  showSection("home");
  renderGames();
 }
+
 function renderGames(list=games){
  const q=document.getElementById("search").value.toLowerCase().trim();
  const g=document.getElementById("genre").value;
@@ -253,15 +266,16 @@ function renderGames(list=games){
   </article>
  `).join("") || "<p>بازی‌ای پیدا نشد.</p>";
 }
+
 function average(id){
  const arr=reviews[id]||[];
  if(!arr.length)return "بدون امتیاز";
  return (arr.reduce((s,x)=>s+Number(x.rating),0)/arr.length).toFixed(1)+"/10";
 }
+
 function showDetail(id){
  const game=games.find(x=>x.id===id);
  if(!game)return;
- currentGame=id;
  history.pushState(null,"","#game="+id);
  const arr=reviews[id]||[];
  document.getElementById("detail").innerHTML=`
@@ -280,7 +294,7 @@ function showDetail(id){
   <button class="btn" onclick="toggleFavorite(${id});showDetail(${id})">
    ${favorites.includes(id)?"حذف از علاقه‌مندی‌ها":"افزودن به علاقه‌مندی‌ها"}
   </button>
-  <hr style="border-color:var(--border);margin:25px 0">
+  <hr style="margin:25px 0">
   <h2>ثبت امتیاز و نظر</h2>
   <form class="form" onsubmit="addReview(event,${id})">
    <input id="reviewName" placeholder="نام شما" required maxlength="35">
@@ -292,7 +306,7 @@ function showDetail(id){
    <button class="btn primary">ثبت نظر</button>
   </form>
   <h2>نظرات کاربران</h2>
-  <div id="reviewList">
+  <div>
    ${arr.length?arr.slice().reverse().map(r=>`
     <div class="comment">
      <b>${escapeHTML(r.name)}</b>
@@ -305,6 +319,7 @@ function showDetail(id){
  </div>`;
  showSection("detail");
 }
+
 function addReview(event,id){
  event.preventDefault();
  const name=document.getElementById("reviewName").value.trim();
@@ -312,15 +327,22 @@ function addReview(event,id){
  const text=document.getElementById("reviewText").value.trim();
  if(!name||!text||rating<1||rating>10)return;
  reviews[id]=reviews[id]||[];
- reviews[id].push({name,rating,text,date:new Date().toLocaleDateString("fa-IR")});
+ reviews[id].push({
+  name,rating,text,
+  date:new Date().toLocaleDateString("fa-IR")
+ });
  save("gg_reviews",reviews);
  showDetail(id);
 }
+
 function toggleFavorite(id){
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ favorites=favorites.includes(id)
+  ?favorites.filter(x=>x!==id)
+  :[...favorites,id];
  save("gg_favorites",favorites);
  renderGames();
 }
+
 function showFavorites(){
  const selected=games.filter(x=>favorites.includes(x.id));
  document.getElementById("favorites").innerHTML=`
@@ -334,6 +356,7 @@ function showFavorites(){
    </div>`).join("")||"<p>هنوز بازی‌ای اضافه نکرده‌ای.</p>"}</div>`;
  showSection("favorites");
 }
+
 function showProfile(){
  document.getElementById("profile").innerHTML=`
  <div class="page">
@@ -351,17 +374,20 @@ function showProfile(){
  </div>`;
  showSection("profile");
 }
+
 function login(e){
  e.preventDefault();
  user={name:document.getElementById("profileName").value.trim()};
  save("gg_user",user);
  showProfile();
 }
+
 function logout(){
  user=null;
  localStorage.removeItem("gg_user");
  showProfile();
 }
+
 function showAdmin(){
  document.getElementById("admin").innerHTML=`
  <div class="page">
@@ -376,6 +402,7 @@ function showAdmin(){
  </div>`;
  showSection("admin");
 }
+
 function adminLogin(e){
  e.preventDefault();
  const password=localStorage.getItem("gg_admin_password")||"godgame123";
@@ -385,6 +412,7 @@ function adminLogin(e){
  }
  renderAdmin();
 }
+
 function renderAdmin(){
  document.getElementById("adminContent").innerHTML=`
  <h3>افزودن بازی جدید</h3>
@@ -403,7 +431,7 @@ function renderAdmin(){
   <textarea id="newDescription" placeholder="توضیحات بازی" required maxlength="1000"></textarea>
   <button class="btn primary">افزودن بازی</button>
  </form>
- <hr style="border-color:var(--border);margin:25px 0">
+ <hr style="margin:25px 0">
  <h3>مدیریت بازی‌ها</h3>
  <div>${games.map(x=>`
   <div class="comment">
@@ -411,20 +439,21 @@ function renderAdmin(){
    <button class="btn" onclick="editGame(${x.id})">ویرایش</button>
    <button class="btn" onclick="deleteGame(${x.id})">حذف</button>
   </div>`).join("")}</div>
- <hr style="border-color:var(--border);margin:25px 0">
+ <hr style="margin:25px 0">
  <h3>تغییر رمز مدیریت</h3>
  <form class="form" onsubmit="changePassword(event)">
   <input id="oldPassword" type="password" placeholder="رمز فعلی" required>
   <input id="newPassword" type="password" placeholder="رمز جدید، حداقل ۸ کاراکتر" minlength="8" required>
   <button class="btn">تغییر رمز</button>
  </form>
- <hr style="border-color:var(--border);margin:25px 0">
+ <hr style="margin:25px 0">
  <h3>پشتیبان‌گیری</h3>
  <button class="btn" onclick="backup()">دانلود نسخه پشتیبان</button>
  <button class="btn" onclick="document.getElementById('restoreFile').click()">بازیابی پشتیبان</button>
  <input id="restoreFile" type="file" accept=".json" hidden onchange="restoreBackup(event)">
  `;
 }
+
 function addGame(e){
  e.preventDefault();
  const name=document.getElementById("newName").value.trim();
@@ -438,17 +467,23 @@ function addGame(e){
   description:document.getElementById("newDescription").value.trim()
  });
  save("gg_games",games);
- renderAdmin();renderGames();
+ renderAdmin();
+ renderGames();
  alert("بازی اضافه شد.");
 }
+
 function deleteGame(id){
  if(!confirm("این بازی حذف شود؟"))return;
  games=games.filter(x=>x.id!==id);
  delete reviews[id];
  favorites=favorites.filter(x=>x!==id);
- save("gg_games",games);save("gg_reviews",reviews);save("gg_favorites",favorites);
- renderAdmin();renderGames();
+ save("gg_games",games);
+ save("gg_reviews",reviews);
+ save("gg_favorites",favorites);
+ renderAdmin();
+ renderGames();
 }
+
 function editGame(id){
  const game=games.find(x=>x.id===id);
  if(!game)return;
@@ -459,27 +494,35 @@ function editGame(id){
  game.name=name.trim()||game.name;
  game.description=description.trim();
  save("gg_games",games);
- renderAdmin();renderGames();
+ renderAdmin();
+ renderGames();
 }
+
 function changePassword(e){
  e.preventDefault();
  const oldPass=document.getElementById("oldPassword").value;
  const newPass=document.getElementById("newPassword").value;
  const current=localStorage.getItem("gg_admin_password")||"godgame123";
- if(oldPass!==current){alert("رمز فعلی اشتباه است.");return;}
+ if(oldPass!==current){
+  alert("رمز فعلی اشتباه است.");
+  return;
+ }
  localStorage.setItem("gg_admin_password",newPass);
  alert("رمز تغییر کرد.");
  renderAdmin();
 }
+
 function backup(){
  const data={games,favorites,reviews,user};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
+ const url=URL.createObjectURL(blob);
+ a.href=url;
  a.download="god-game-backup.json";
  a.click();
- URL.revokeObjectURL(a.href);
+ URL.revokeObjectURL(url);
 }
+
 function restoreBackup(event){
  const file=event.target.files[0];
  if(!file)return;
@@ -492,14 +535,20 @@ function restoreBackup(event){
    favorites=Array.isArray(data.favorites)?data.favorites:[];
    reviews=data.reviews&&typeof data.reviews==="object"?data.reviews:{};
    user=data.user||null;
-   save("gg_games",games);save("gg_favorites",favorites);
-   save("gg_reviews",reviews);save("gg_user",user);
-   renderAdmin();renderGames();
+   save("gg_games",games);
+   save("gg_favorites",favorites);
+   save("gg_reviews",reviews);
+   save("gg_user",user);
+   renderAdmin();
+   renderGames();
    alert("اطلاعات بازیابی شد.");
-  }catch(e){alert("فایل پشتیبان معتبر نیست.");}
+  }catch(e){
+   alert("فایل پشتیبان معتبر نیست.");
+  }
  };
  reader.readAsText(file);
 }
+
 function toggleLanguage(){
  language=language==="fa"?"en":"fa";
  document.documentElement.lang=language;
@@ -511,12 +560,15 @@ function toggleLanguage(){
   ?"مرجع معرفی، بررسی و امتیازدهی بازی‌های ویدیویی؛ بازی موردعلاقه‌ات را پیدا کن و تجربه‌ات را با دیگران به اشتراک بگذار."
   :"Discover, review and rate video games. Find your favorite games and share your experience.";
 }
+
 window.addEventListener("popstate",()=>{
  const match=location.hash.match(/^#game=(\d+)$/);
  if(match)showDetail(Number(match[1]));
  else showSection("home");
 });
+
 renderGames();
+
 const initialRoute=location.hash.match(/^#game=(\d+)$/);
 if(initialRoute)showDetail(Number(initialRoute[1]));
 </script>
