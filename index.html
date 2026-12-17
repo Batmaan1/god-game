@@ -3,588 +3,522 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
-<title>GOD GAME | دنیای بازی‌ها</title>
-
+<title>GOD GAME PRO | دنیای بازی</title>
 <style>
 :root {
   --bg:#09090d;
   --panel:#14141c;
-  --panel2:#1b1b25;
-  --red:#ed2638;
-  --text:#f4f4f7;
+  --panel2:#1c1c27;
+  --red:#ed233b;
+  --text:#f5f5f7;
   --muted:#a3a3b2;
-  --line:#292936;
+  --border:#292936;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:radial-gradient(circle at 80% -10%,#351019 0,transparent 35%),var(--bg);
-  color:var(--text);
-  font-family:Tahoma,Arial,sans-serif;
-  min-height:100vh;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;line-height:1.8;
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 header{
-  position:sticky;
-  top:0;
-  z-index:5;
-  background:#09090dee;
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(14px);
+  position:sticky;top:0;z-index:10;
+  background:#101016ee;backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
 }
 .nav{
-  max-width:1200px;
-  margin:auto;
-  padding:16px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+  max-width:1200px;margin:auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
 }
-.logo{font-weight:900;font-size:25px}
+.logo{font-size:24px;font-weight:900;color:white}
 .logo span{color:var(--red)}
-button,input,select{font:inherit}
-button{
-  cursor:pointer;
-  border:0;
-  border-radius:10px;
-  padding:11px 15px;
-  background:var(--red);
-  color:white;
-  font-weight:bold;
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.btn{
+  background:var(--panel2);border:1px solid var(--border);
+  color:white;border-radius:9px;padding:9px 14px;
 }
-button.secondary{
-  background:var(--panel2);
-  border:1px solid var(--line);
-}
-main{max-width:1200px;margin:auto;padding:28px 20px 60px}
+nav button:hover,.btn:hover{border-color:var(--red)}
+.primary{background:var(--red);border-color:var(--red)}
+main{max-width:1200px;margin:auto;padding:25px 20px}
 .hero{
-  padding:36px 28px;
-  border:1px solid #52202a;
-  border-radius:20px;
-  background:linear-gradient(120deg,#281018,#17131a 55%,#111119);
-  margin-bottom:24px;
+  padding:48px 30px;border:1px solid #47202a;border-radius:20px;
+  background:linear-gradient(120deg,#32101a,#17131d 65%,#11111a);
+  margin-bottom:28px;
 }
-.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 12px}
-.hero h1 span{color:var(--red)}
-.hero p{color:#c6c3cd;line-height:1.9;margin:0;max-width:750px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.stat{
-  background:#ffffff0b;
-  border:1px solid #ffffff16;
-  padding:9px 13px;
-  border-radius:10px;
-  color:#ddd;
+.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 10px}
+.hero p{color:#c9c3ce;max-width:650px}
+.hero strong{color:#ff4057}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin:25px 0 15px;
 }
+.section-head h2{margin:0;font-size:22px}
 .controls{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr auto;
-  gap:10px;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;
   margin:20px 0;
 }
-input,select{
-  width:100%;
-  padding:13px 14px;
-  border-radius:10px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  color:var(--text);
+input,select,textarea{
+  width:100%;padding:12px;background:var(--panel);
+  color:white;border:1px solid var(--border);border-radius:9px;
   outline:none;
 }
-input:focus,select:focus{border-color:var(--red)}
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin:25px 0 14px;
-}
-.section-head h2{font-size:21px;margin:0}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
 .grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:15px;
 }
-.game{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:16px;
-  transition:.2s;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:17px;transition:.2s;
 }
-.game:hover{
-  transform:translateY(-4px);
-  border-color:#84303b;
+.card:hover{transform:translateY(-3px);border-color:#80303d}
+.card h3{margin:5px 0;font-size:19px}
+.card p{color:var(--muted);font-size:13px}
+.tag{
+  display:inline-block;background:#30202a;color:#ff8795;
+  padding:3px 9px;border-radius:20px;font-size:11px;margin:3px;
 }
-.game-icon{
-  height:95px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:48px;
-  background:linear-gradient(135deg,#242431,#401722);
-  border-radius:12px;
+.card-actions{display:flex;gap:7px;margin-top:13px}
+.card-actions button{flex:1}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.page{
+  background:var(--panel);border:1px solid var(--border);
+  padding:24px;border-radius:15px;
 }
-.info{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  flex:1;
+.detail-title{font-size:30px;margin-top:0}
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:10px;margin:20px 0;
 }
-.info h3{margin:0;font-size:16px}
-.meta{color:var(--muted);font-size:12px;line-height:1.8}
-.desc{color:#d0ced8;font-size:12px;line-height:1.8;flex:1}
-.actions{display:flex;gap:8px;margin-top:5px}
-.actions button{flex:1;padding:9px;font-size:12px}
-.actions .fav{flex:0 0 42px;background:#29212a}
-.empty{
-  padding:35px;
-  text-align:center;
-  color:var(--muted);
-  background:var(--panel);
-  border:1px dashed var(--line);
-  border-radius:14px;
-  grid-column:1/-1;
+.stat{background:var(--panel2);padding:13px;border-radius:10px}
+.stat b{display:block;color:#ff596c;font-size:20px}
+.form{display:grid;gap:12px;max-width:650px}
+textarea{min-height:100px;resize:vertical}
+.comment{
+  border-bottom:1px solid var(--border);padding:13px 0;
 }
-.game-page{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:25px;
-  margin-top:20px;
-  line-height:2;
-}
-.game-page h1{color:var(--red);font-size:30px}
-.game-page h2{font-size:19px}
-.game-page p{color:#d0ced8;line-height:2}
-.game-info{
-  background:var(--panel2);
-  padding:12px 15px;
-  border-radius:10px;
-  margin:10px 0;
-}
-.game-page .back-button{margin-bottom:15px}
 footer{
-  text-align:center;
-  color:var(--muted);
-  border-top:1px solid var(--line);
-  padding:25px;
-  font-size:12px;
+  border-top:1px solid var(--border);text-align:center;
+  color:var(--muted);padding:25px;margin-top:40px;
 }
-@media(max-width:850px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .controls{grid-template-columns:1fr 1fr}
-  .controls input{grid-column:1/-1}
-}
-@media(max-width:560px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .hero{padding:25px 18px}
-  .nav{padding:13px}
-  .logo{font-size:21px}
+.notice{padding:12px;background:#30202a;border-radius:9px;color:#ffabb5}
+@media(max-width:650px){
   .controls{grid-template-columns:1fr}
-  .controls input{grid-column:auto}
-  .section-head{align-items:flex-start;flex-direction:column}
-  .game{padding:11px}
+  .nav{justify-content:center}
+  .hero{padding:30px 20px}
+  main{padding:18px 13px}
 }
 </style>
 </head>
-
 <body>
+
 <header>
   <div class="nav">
     <div class="logo">GOD <span>GAME</span></div>
-    <button class="secondary" id="langBtn">English</button>
+    <nav>
+      <button onclick="goHome()">خانه</button>
+      <button onclick="showFavorites()">علاقه‌مندی‌ها</button>
+      <button onclick="showProfile()">پروفایل</button>
+      <button onclick="showAdmin()">مدیریت</button>
+      <button onclick="toggleLanguage()">EN / FA</button>
+    </nav>
   </div>
 </header>
 
 <main>
-  <div id="homePage">
-    <section class="hero">
-      <h1 id="heroTitle">به دنیای <span>GOD GAME</span> خوش آمدی</h1>
-      <p id="heroText">
-        مرجع معرفی بازی‌های ویدیویی؛ بازی موردعلاقه‌ات را جست‌وجو کن،
-        پلتفرم و سبک آن را ببین و اطلاعاتش را بخوان.
-      </p>
-      <div class="stats">
-        <div class="stat"><b id="count">0</b> <span id="gamesLabel">بازی ثبت‌شده</span></div>
-        <div class="stat" id="offlineLabel">بانک اطلاعاتی داخلی</div>
-      </div>
-    </section>
+  <section id="home">
+    <div class="hero">
+      <h1>به دنیای <strong>GOD GAME</strong> خوش آمدی</h1>
+      <p>مرجع معرفی، بررسی و امتیازدهی بازی‌های ویدیویی؛ بازی موردعلاقه‌ات را پیدا کن و تجربه‌ات را با دیگران به اشتراک بگذار.</p>
+      <button class="btn primary" onclick="document.getElementById('search').focus()">جست‌وجوی بازی‌ها</button>
+    </div>
 
     <div class="section-head">
-      <h2 id="listTitle">کتابخانه بازی‌ها</h2>
-      <button class="secondary" id="favOnly">♡ علاقه‌مندی‌ها</button>
+      <h2>کتابخانه بازی‌ها</h2>
+      <span class="muted" id="gameCount"></span>
     </div>
 
-    <section class="controls">
-      <input id="search" placeholder="نام بازی را جست‌وجو کن...">
-      <select id="platform"><option value="">همه پلتفرم‌ها</option></select>
-      <select id="genre"><option value="">همه سبک‌ها</option></select>
-      <button id="reset" class="secondary">پاک کردن فیلترها</button>
-    </section>
+    <div class="controls">
+      <input id="search" placeholder="نام بازی را جست‌وجو کن..." oninput="renderGames()">
+      <select id="genre" onchange="renderGames()">
+        <option value="">همه سبک‌ها</option>
+        <option>اکشن</option><option>ماجراجویی</option>
+        <option>ورزشی</option><option>نقش‌آفرینی</option>
+        <option>شبیه‌سازی</option><option>بقا</option>
+        <option>بتل رویال</option><option>استراتژی</option>
+      </select>
+      <select id="platform" onchange="renderGames()">
+        <option value="">همه پلتفرم‌ها</option>
+        <option>PC</option><option>PlayStation</option>
+        <option>Xbox</option><option>Mobile</option>
+        <option>Nintendo</option>
+      </select>
+    </div>
 
-    <section class="grid" id="games"></section>
-  </div>
-
-  <section id="gamePage" class="game-page" style="display:none">
-    <button class="secondary back-button" onclick="goHome()" id="backBtn">
-      ← بازگشت به بازی‌ها
-    </button>
-    <div id="gameContent"></div>
+    <div class="grid" id="games"></div>
   </section>
+
+  <section id="detail" class="hidden"></section>
+  <section id="favorites" class="hidden"></section>
+  <section id="profile" class="hidden"></section>
+  <section id="admin" class="hidden"></section>
 </main>
 
-<footer>© GOD GAME — ساخته‌شده برای گیمرها</footer>
+<footer>
+  <b>GOD GAME PRO</b>
+  <p>ساخته‌شده برای عاشقان دنیای بازی</p>
+  <span>© 2026 GOD GAME - All Rights Reserved</span>
+</footer>
 
 <script>
-const GAMES = [
-{
- id:1,fa:"کال آو دیوتی: وارزون",en:"Call of Duty: Warzone",
- platforms:["PC","PlayStation","Xbox"],genre:"بتل رویال",
- year:2020,icon:"🎯",
- desc:"یک تجربه رایگان بتل رویال با نبردهای گسترده و رقابت آنلاین."
-},
-{
- id:2,fa:"ماینکرفت",en:"Minecraft",
- platforms:["PC","Mobile","PlayStation","Xbox","Nintendo"],
- genre:"سندباکس",year:2011,icon:"⛏️",
- desc:"جهانی بلوکی برای ساخت‌وساز، اکتشاف و بقا با آزادی عمل فراوان."
-},
-{
- id:3,fa:"جی‌تی‌ای ۵",en:"Grand Theft Auto V",
- platforms:["PC","PlayStation","Xbox"],genre:"جهان‌باز",
- year:2013,icon:"🚘",
- desc:"ماجراجویی جهان‌باز در شهر لس‌سانتوس با داستان چندشخصیتی."
-},
-{
- id:4,fa:"رد دد ردمپشن ۲",en:"Red Dead Redemption 2",
- platforms:["PC","PlayStation","Xbox"],genre:"ماجراجویی",
- year:2018,icon:"🤠",
- desc:"داستانی سینمایی در غرب وحشی با دنیایی گسترده و پرجزئیات."
-},
-{
- id:5,fa:"فورتنایت",en:"Fortnite",
- platforms:["PC","PlayStation","Xbox","Nintendo","Mobile"],
- genre:"بتل رویال",year:2017,icon:"🏝️",
- desc:"بازی آنلاین رقابتی با حالت‌های متنوع و رویدادهای زنده."
-},
-{
- id:6,fa:"کال آو دیوتی موبایل",en:"Call of Duty: Mobile",
- platforms:["Mobile"],genre:"شوتر",year:2019,icon:"🎮",
- desc:"تجربه کال آو دیوتی روی موبایل با مولتی‌پلیر و بتل رویال."
-},
-{
- id:7,fa:"الدن رینگ",en:"Elden Ring",
- platforms:["PC","PlayStation","Xbox"],genre:"نقش‌آفرینی",
- year:2022,icon:"⚔️",
- desc:"نقش‌آفرینی اکشن در جهانی فانتزی، اسرارآمیز و چالش‌برانگیز."
-},
-{
- id:8,fa:"اف‌سی ۲۵",en:"EA SPORTS FC 25",
- platforms:["PC","PlayStation","Xbox","Nintendo"],
- genre:"ورزشی",year:2024,icon:"⚽",
- desc:"شبیه‌ساز فوتبال با تیم‌ها، مسابقات و حالت‌های متنوع."
-},
-{
- id:9,fa:"رزیدنت اویل ۴",en:"Resident Evil 4",
- platforms:["PC","PlayStation","Xbox"],genre:"ترسناک",
- year:2023,icon:"🧟",
- desc:"بازسازی بازی ترسناک و اکشن محبوب با گرافیک مدرن."
-},
-{
- id:10,fa:"سایبرپانک ۲۰۷۷",en:"Cyberpunk 2077",
- platforms:["PC","PlayStation","Xbox"],genre:"نقش‌آفرینی",
- year:2020,icon:"🌆",
- desc:"ماجراجویی نقش‌آفرینی در شهر آینده‌نگر نایت‌سیتی."
-},
-{
- id:11,fa:"فورزا هورایزن ۵",en:"Forza Horizon 5",
- platforms:["PC","Xbox"],genre:"مسابقه‌ای",
- year:2021,icon:"🏎️",
- desc:"بازی رانندگی جهان‌باز با خودروهای متنوع و مناظر مکزیک."
-},
-{
- id:12,fa:"لست آو آس پارت ۱",en:"The Last of Us Part I",
- platforms:["PC","PlayStation"],genre:"ماجراجویی",
- year:2022,icon:"🍃",
- desc:"داستانی احساسی در جهانی پساآخرالزمانی."
-},
-{
- id:13,fa:"اپکس لجندز",en:"Apex Legends",
- platforms:["PC","PlayStation","Xbox","Nintendo"],
- genre:"بتل رویال",year:2019,icon:"🛡️",
- desc:"شوتر قهرمان‌محور و سریع با شخصیت‌ها و توانایی‌های منحصربه‌فرد."
-},
-{
- id:14,fa:"روبلوکس",en:"Roblox",
- platforms:["PC","Mobile","Xbox"],genre:"سندباکس",
- year:2006,icon:"🧩",
- desc:"پلتفرمی برای تجربه و ساخت میلیون‌ها بازی ساخته‌شده توسط کاربران."
-},
-{
- id:15,fa:"هاگوارتز لگسی",en:"Hogwarts Legacy",
- platforms:["PC","PlayStation","Xbox","Nintendo"],
- genre:"ماجراجویی",year:2023,icon:"🪄",
- desc:"ماجراجویی جهان‌باز در دنیای جادوگری هری پاتر."
-},
-{
- id:16,fa:"سوپر ماریو اودیسه",en:"Super Mario Odyssey",
- platforms:["Nintendo"],genre:"پلتفرمر",
- year:2017,icon:"🍄",
- desc:"ماجراجویی سه‌بعدی ماریو در دنیاهای رنگارنگ و خلاقانه."
-},
-{
- id:17,fa:"گوست آو سوشیما",en:"Ghost of Tsushima",
- platforms:["PC","PlayStation"],genre:"اکشن",
- year:2020,icon:"⛩️",
- desc:"داستان یک سامورایی در جزیره سوشیما با مبارزات شمشیری."
-},
-{
- id:18,fa:"اورواچ ۲",en:"Overwatch 2",
- platforms:["PC","PlayStation","Xbox","Nintendo"],
- genre:"شوتر",year:2022,icon:"🦾",
- desc:"شوتر تیمی قهرمان‌محور با شخصیت‌ها و نقش‌های مختلف."
-},
-{
- id:19,fa:"استاردیو ولی",en:"Stardew Valley",
- platforms:["PC","Mobile","PlayStation","Xbox","Nintendo"],
- genre:"شبیه‌سازی",year:2016,icon:"🌻",
- desc:"شبیه‌ساز آرامش‌بخش مزرعه‌داری، دوستی و زندگی روستایی."
-},
-{
- id:20,fa:"اساسینز کرید والهالا",en:"Assassin's Creed Valhalla",
- platforms:["PC","PlayStation","Xbox"],genre:"اکشن",
- year:2020,icon:"🪓",
- desc:"ماجراجویی تاریخی در عصر وایکینگ‌ها با اکتشاف و نبرد."
-}
+const initialGames = [
+{id:1,name:"Call of Duty: Warzone",genre:"اکشن",year:2020,platform:"PC",description:"یک تجربه هیجان‌انگیز بتل رویال در دنیای کالاف دیوتی."},
+{id:2,name:"Minecraft",genre:"بقا",year:2011,platform:"PC",description:"جهانی آزاد برای ساخت‌وساز، ماجراجویی و بقا."},
+{id:3,name:"GTA V",genre:"اکشن",year:2013,platform:"PlayStation",description:"در شهر لس‌سانتوس زندگی کن و ماجراجویی‌های مختلفی را تجربه کن."},
+{id:4,name:"Red Dead Redemption 2",genre:"ماجراجویی",year:2018,platform:"Xbox",description:"داستانی جذاب در غرب وحشی با دنیایی گسترده."},
+{id:5,name:"Fortnite",genre:"بتل رویال",year:2017,platform:"PC",description:"در یک میدان نبرد بزرگ برای پیروزی رقابت کن."},
+{id:6,name:"Call of Duty Mobile",genre:"اکشن",year:2019,platform:"Mobile",description:"تجربه نبردهای چندنفره کالاف دیوتی روی موبایل."},
+{id:7,name:"Elden Ring",genre:"نقش‌آفرینی",year:2022,platform:"PC",description:"در دنیایی تاریک و گسترده با دشمنان قدرتمند روبه‌رو شو."},
+{id:8,name:"EA SPORTS FC 25",genre:"ورزشی",year:2024,platform:"PlayStation",description:"فوتبال را با تیم‌ها و بازیکنان محبوب تجربه کن."},
+{id:9,name:"Resident Evil 4",genre:"اکشن",year:2023,platform:"PC",description:"یک ماجراجویی ترسناک و هیجان‌انگیز."},
+{id:10,name:"Cyberpunk 2077",genre:"نقش‌آفرینی",year:2020,platform:"PC",description:"در شهر آینده‌نگر نایت‌سیتی به ماجراجویی بپرداز."},
+{id:11,name:"Forza Horizon 5",genre:"ورزشی",year:2021,platform:"Xbox",description:"مسابقات اتومبیل‌رانی در محیط‌های متنوع."},
+{id:12,name:"The Last of Us Part I",genre:"ماجراجویی",year:2022,platform:"PlayStation",description:"سفری احساسی در جهانی پساآخرالزمانی."},
+{id:13,name:"Apex Legends",genre:"بتل رویال",year:2019,platform:"PC",description:"نبردهای تیمی سریع با شخصیت‌های متفاوت."},
+{id:14,name:"Roblox",genre:"شبیه‌سازی",year:2006,platform:"Mobile",description:"بازی‌ها و دنیاهای متنوع ساخته‌شده توسط کاربران."},
+{id:15,name:"Hogwarts Legacy",genre:"نقش‌آفرینی",year:2023,platform:"PC",description:"در دنیای جادویی هاگوارتز ماجراجویی کن."},
+{id:16,name:"Super Mario Odyssey",genre:"ماجراجویی",year:2017,platform:"Nintendo",description:"ماجراجویی رنگارنگ ماریو در دنیاهای مختلف."},
+{id:17,name:"Ghost of Tsushima",genre:"اکشن",year:2020,platform:"PlayStation",description:"در نقش یک سامورایی در ژاپن تاریخی مبارزه کن."},
+{id:18,name:"Overwatch 2",genre:"اکشن",year:2022,platform:"PC",description:"نبردهای تیمی با قهرمانان و توانایی‌های مختلف."},
+{id:19,name:"Stardew Valley",genre:"شبیه‌سازی",year:2016,platform:"PC",description:"مزرعه خودت را بساز و زندگی آرام روستایی را تجربه کن."},
+{id:20,name:"Assassin's Creed Valhalla",genre:"اکشن",year:2020,platform:"Xbox",description:"در نقش یک وایکینگ به سرزمین‌های مختلف سفر کن."}
 ];
 
-let lang = "fa";
-let onlyFav = false;
-let favs = new Set();
-
-try {
-  favs = new Set(JSON.parse(localStorage.getItem("godgame-favs") || "[]"));
-} catch(e) {}
-
-const $ = id => document.getElementById(id);
-const isEn = () => lang === "en";
-const title = game => isEn() ? game.en : game.fa;
-
-function setupFilters() {
-  const platforms = [...new Set(GAMES.flatMap(g => g.platforms))].sort();
-  const genres = [...new Set(GAMES.map(g => g.genre))].sort();
-
-  $("platform").innerHTML =
-    `<option value="">${isEn() ? "All platforms" : "همه پلتفرم‌ها"}</option>` +
-    platforms.map(x => `<option value="${x}">${x}</option>`).join("");
-
-  $("genre").innerHTML =
-    `<option value="">${isEn() ? "All genres" : "همه سبک‌ها"}</option>` +
-    genres.map(x => `<option value="${x}">${x}</option>`).join("");
+function load(key,fallback){
+ try{
+  const v=localStorage.getItem(key);
+  return v===null?fallback:JSON.parse(v);
+ }catch(e){return fallback}
 }
+function save(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+let games=load("gg_games",initialGames);
+let favorites=load("gg_favorites",[]);
+let reviews=load("gg_reviews",{});
+let user=load("gg_user",null);
+let language="fa";
+let currentGame=null;
 
-function render() {
-  const q = $("search").value.trim().toLowerCase();
-  const p = $("platform").value;
-  const g = $("genre").value;
-
-  const list = GAMES.filter(x =>
-    (!onlyFav || favs.has(x.id)) &&
-    (!p || x.platforms.includes(p)) &&
-    (!g || x.genre === g) &&
-    (!q || [x.fa,x.en,x.genre,...x.platforms]
-      .join(" ").toLowerCase().includes(q))
-  );
-
-  $("count").textContent = GAMES.length;
-
-  $("games").innerHTML = list.length ? list.map(x => `
-    <article class="game">
-      <div class="game-icon">${x.icon}</div>
-      <div class="info">
-        <h3>${title(x)}</h3>
-        <div class="meta">
-          ${x.platforms.join(" • ")}<br>
-          ${x.genre} | ${x.year}
-        </div>
-        <div class="desc">${x.desc}</div>
-        <div class="actions">
-          <button onclick="showDetail(${x.id})">
-            ${isEn() ? "Details" : "جزئیات"}
-          </button>
-          <button class="fav" onclick="toggleFav(${x.id})">
-            ${favs.has(x.id) ? "♥" : "♡"}
-          </button>
-        </div>
-      </div>
-    </article>
-  `).join("") : `
-    <div class="empty">
-      ${isEn() ? "No games found." : "بازی‌ای پیدا نشد."}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function showSection(id){
+ ["home","detail","favorites","profile","admin"].forEach(x=>{
+  document.getElementById(x).classList.toggle("hidden",x!==id);
+ });
+ window.scrollTo(0,0);
+}
+function goHome(){
+ history.pushState(null,"",location.pathname);
+ showSection("home");
+ renderGames();
+}
+function renderGames(list=games){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const g=document.getElementById("genre").value;
+ const p=document.getElementById("platform").value;
+ const filtered=list.filter(x=>
+  x.name.toLowerCase().includes(q) &&
+  (!g||x.genre===g) && (!p||x.platform===p)
+ );
+ document.getElementById("gameCount").textContent=filtered.length+" بازی";
+ document.getElementById("games").innerHTML=filtered.map(x=>`
+  <article class="card">
+   <span class="tag">${escapeHTML(x.genre)}</span>
+   <span class="tag">${escapeHTML(x.platform)}</span>
+   <h3>${escapeHTML(x.name)}</h3>
+   <p>${escapeHTML(x.description)}</p>
+   <p>سال انتشار: ${x.year}</p>
+   <div class="card-actions">
+    <button class="btn primary" onclick="showDetail(${x.id})">جزئیات</button>
+    <button class="btn" onclick="toggleFavorite(${x.id})">${favorites.includes(x.id)?"♥":"♡"}</button>
+   </div>
+  </article>
+ `).join("") || "<p>بازی‌ای پیدا نشد.</p>";
+}
+function average(id){
+ const arr=reviews[id]||[];
+ if(!arr.length)return "بدون امتیاز";
+ return (arr.reduce((s,x)=>s+Number(x.rating),0)/arr.length).toFixed(1)+"/10";
+}
+function showDetail(id){
+ const game=games.find(x=>x.id===id);
+ if(!game)return;
+ currentGame=id;
+ history.pushState(null,"","#game="+id);
+ const arr=reviews[id]||[];
+ document.getElementById("detail").innerHTML=`
+ <div class="page">
+  <button class="btn" onclick="goHome()">← بازگشت</button>
+  <h1 class="detail-title">${escapeHTML(game.name)}</h1>
+  <span class="tag">${escapeHTML(game.genre)}</span>
+  <span class="tag">${escapeHTML(game.platform)}</span>
+  <p>${escapeHTML(game.description)}</p>
+  <div class="stats">
+   <div class="stat">سال انتشار<b>${game.year}</b></div>
+   <div class="stat">پلتفرم<b>${escapeHTML(game.platform)}</b></div>
+   <div class="stat">امتیاز کاربران<b>${average(id)}</b></div>
+   <div class="stat">تعداد نظرات<b>${arr.length}</b></div>
+  </div>
+  <button class="btn" onclick="toggleFavorite(${id});showDetail(${id})">
+   ${favorites.includes(id)?"حذف از علاقه‌مندی‌ها":"افزودن به علاقه‌مندی‌ها"}
+  </button>
+  <hr style="border-color:var(--border);margin:25px 0">
+  <h2>ثبت امتیاز و نظر</h2>
+  <form class="form" onsubmit="addReview(event,${id})">
+   <input id="reviewName" placeholder="نام شما" required maxlength="35">
+   <select id="reviewRating" required>
+    <option value="">امتیاز از ۱۰</option>
+    ${Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")}
+   </select>
+   <textarea id="reviewText" placeholder="نظر خود را بنویسید..." required maxlength="1000"></textarea>
+   <button class="btn primary">ثبت نظر</button>
+  </form>
+  <h2>نظرات کاربران</h2>
+  <div id="reviewList">
+   ${arr.length?arr.slice().reverse().map(r=>`
+    <div class="comment">
+     <b>${escapeHTML(r.name)}</b>
+     <span class="tag">${r.rating}/10</span>
+     <p>${escapeHTML(r.text)}</p>
+     <small class="muted">${escapeHTML(r.date)}</small>
     </div>
-  `;
-
-  $("favOnly").textContent = onlyFav
-    ? (isEn() ? "Show all games" : "نمایش همه بازی‌ها")
-    : (isEn() ? "♡ Favorites" : "♡ علاقه‌مندی‌ها");
+   `).join(""):"<p class='muted'>هنوز نظری ثبت نشده است.</p>"}
+  </div>
+ </div>`;
+ showSection("detail");
 }
-
-function toggleFav(id) {
-  favs.has(id) ? favs.delete(id) : favs.add(id);
-
-  try {
-    localStorage.setItem("godgame-favs", JSON.stringify([...favs]));
-  } catch(e) {}
-
-  render();
+function addReview(event,id){
+ event.preventDefault();
+ const name=document.getElementById("reviewName").value.trim();
+ const rating=Number(document.getElementById("reviewRating").value);
+ const text=document.getElementById("reviewText").value.trim();
+ if(!name||!text||rating<1||rating>10)return;
+ reviews[id]=reviews[id]||[];
+ reviews[id].push({name,rating,text,date:new Date().toLocaleDateString("fa-IR")});
+ save("gg_reviews",reviews);
+ showDetail(id);
 }
-
-function showDetail(id) {
-  const game = GAMES.find(g => g.id === id);
-  if (!game) return;
-  location.hash = "game=" + id;
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ save("gg_favorites",favorites);
+ renderGames();
 }
-
-function goHome() {
-  location.hash = "";
+function showFavorites(){
+ const selected=games.filter(x=>favorites.includes(x.id));
+ document.getElementById("favorites").innerHTML=`
+  <div class="section-head"><h2>بازی‌های موردعلاقه من</h2></div>
+  <div class="grid">${selected.map(x=>`
+   <div class="card">
+    <h3>${escapeHTML(x.name)}</h3>
+    <p>${escapeHTML(x.description)}</p>
+    <button class="btn primary" onclick="showDetail(${x.id})">جزئیات</button>
+    <button class="btn" onclick="toggleFavorite(${x.id});showFavorites()">حذف</button>
+   </div>`).join("")||"<p>هنوز بازی‌ای اضافه نکرده‌ای.</p>"}</div>`;
+ showSection("favorites");
 }
-
-function renderRoute() {
-  const match = location.hash.match(/^#game=(\d+)$/);
-
-  if (!match) {
-    $("homePage").style.display = "block";
-    $("gamePage").style.display = "none";
-    render();
-    return;
-  }
-
-  const game = GAMES.find(g => g.id === Number(match[1]));
-
-  if (!game) {
-    location.hash = "";
-    return;
-  }
-
-  $("homePage").style.display = "none";
-  $("gamePage").style.display = "block";
-
-  $("gameContent").innerHTML = `
-    <h1>${title(game)}</h1>
-    <p>${game.desc}</p>
-
-    <h2>${isEn() ? "Game information" : "اطلاعات بازی"}</h2>
-
-    <div class="game-info">
-      <b>${isEn() ? "Release year:" : "سال انتشار:"}</b>
-      ${game.year}
-    </div>
-
-    <div class="game-info">
-      <b>${isEn() ? "Genre:" : "سبک بازی:"}</b>
-      ${game.genre}
-    </div>
-
-    <div class="game-info">
-      <b>${isEn() ? "Platforms:" : "پلتفرم‌ها:"}</b>
-      ${game.platforms.join("، ")}
-    </div>
-
-    <div class="game-info">
-      <b>${isEn() ? "Game ID:" : "شناسه بازی:"}</b>
-      ${game.id}
-    </div>
-
-    <div class="game-info">
-      <b>${isEn() ? "Favorite:" : "علاقه‌مندی:"}</b>
-      ${favs.has(game.id)
-        ? (isEn() ? "Yes" : "بله")
-        : (isEn() ? "No" : "خیر")}
-    </div>
-
-    <button onclick="toggleFav(${game.id});renderRoute()">
-      ${favs.has(game.id)
-        ? (isEn() ? "Remove from favorites" : "حذف از علاقه‌مندی‌ها")
-        : (isEn() ? "Add to favorites" : "افزودن به علاقه‌مندی‌ها")}
-    </button>
-  `;
+function showProfile(){
+ document.getElementById("profile").innerHTML=`
+ <div class="page">
+  <h2>پروفایل کاربری</h2>
+  ${user?`
+   <p>خوش آمدی، <b>${escapeHTML(user.name)}</b></p>
+   <p class="muted">این پروفایل فقط در همین مرورگر ذخیره شده است.</p>
+   <button class="btn" onclick="logout()">خروج از حساب</button>
+  `:`
+   <form class="form" onsubmit="login(event)">
+    <input id="profileName" placeholder="نام کاربری" required maxlength="35">
+    <button class="btn primary">ساخت پروفایل محلی</button>
+   </form>
+  `}
+ </div>`;
+ showSection("profile");
 }
-
-function changeLanguage() {
-  lang = isEn() ? "fa" : "en";
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir = isEn() ? "ltr" : "rtl";
-
-  $("langBtn").textContent = isEn() ? "فارسی" : "English";
-
-  $("heroTitle").innerHTML = isEn()
-    ? 'Welcome to <span>GOD GAME</span>'
-    : 'به دنیای <span>GOD GAME</span> خوش آمدی';
-
-  $("heroText").textContent = isEn()
-    ? "Your video game directory. Search games, explore platforms and genres, and read game information."
-    : "مرجع معرفی بازی‌های ویدیویی؛ بازی موردعلاقه‌ات را جست‌وجو کن، پلتفرم و سبک آن را ببین و اطلاعاتش را بخوان.";
-
-  $("gamesLabel").textContent = isEn()
-    ? "games in database"
-    : "بازی ثبت‌شده";
-
-  $("offlineLabel").textContent = isEn()
-    ? "Internal game database"
-    : "بانک اطلاعاتی داخلی";
-
-  $("listTitle").textContent = isEn()
-    ? "Game library"
-    : "کتابخانه بازی‌ها";
-
-  $("search").placeholder = isEn()
-    ? "Search games..."
-    : "نام بازی را جست‌وجو کن...";
-
-  $("reset").textContent = isEn()
-    ? "Reset filters"
-    : "پاک کردن فیلترها";
-
-  $("backBtn").textContent = isEn()
-    ? "← Back to games"
-    : "← بازگشت به بازی‌ها";
-
-  setupFilters();
-  renderRoute();
+function login(e){
+ e.preventDefault();
+ user={name:document.getElementById("profileName").value.trim()};
+ save("gg_user",user);
+ showProfile();
 }
-
-$("langBtn").onclick = changeLanguage;
-
-$("favOnly").onclick = () => {
-  onlyFav = !onlyFav;
-  render();
-};
-
-$("reset").onclick = () => {
-  $("search").value = "";
-  $("platform").value = "";
-  $("genre").value = "";
-  onlyFav = false;
-  render();
-};
-
-["search","platform","genre"].forEach(id => {
-  $(id).addEventListener(
-    id === "search" ? "input" : "change",
-    render
-  );
+function logout(){
+ user=null;
+ localStorage.removeItem("gg_user");
+ showProfile();
+}
+function showAdmin(){
+ document.getElementById("admin").innerHTML=`
+ <div class="page">
+  <h2>پنل مدیریت GOD GAME</h2>
+  <p class="notice">رمز پیش‌فرض مدیریت: <b>godgame123</b> — پس از ورود آن را تغییر بده.</p>
+  <div id="adminContent">
+   <form class="form" onsubmit="adminLogin(event)">
+    <input id="adminPassword" type="password" placeholder="رمز مدیریت" required>
+    <button class="btn primary">ورود به پنل</button>
+   </form>
+  </div>
+ </div>`;
+ showSection("admin");
+}
+function adminLogin(e){
+ e.preventDefault();
+ const password=localStorage.getItem("gg_admin_password")||"godgame123";
+ if(document.getElementById("adminPassword").value!==password){
+  alert("رمز اشتباه است.");
+  return;
+ }
+ renderAdmin();
+}
+function renderAdmin(){
+ document.getElementById("adminContent").innerHTML=`
+ <h3>افزودن بازی جدید</h3>
+ <form class="form" onsubmit="addGame(event)">
+  <input id="newName" placeholder="نام بازی" required maxlength="80">
+  <input id="newYear" type="number" placeholder="سال انتشار" min="1970" max="2100" required>
+  <select id="newGenre">
+   <option>اکشن</option><option>ماجراجویی</option><option>ورزشی</option>
+   <option>نقش‌آفرینی</option><option>شبیه‌سازی</option>
+   <option>بقا</option><option>بتل رویال</option><option>استراتژی</option>
+  </select>
+  <select id="newPlatform">
+   <option>PC</option><option>PlayStation</option><option>Xbox</option>
+   <option>Mobile</option><option>Nintendo</option>
+  </select>
+  <textarea id="newDescription" placeholder="توضیحات بازی" required maxlength="1000"></textarea>
+  <button class="btn primary">افزودن بازی</button>
+ </form>
+ <hr style="border-color:var(--border);margin:25px 0">
+ <h3>مدیریت بازی‌ها</h3>
+ <div>${games.map(x=>`
+  <div class="comment">
+   <b>${escapeHTML(x.name)}</b>
+   <button class="btn" onclick="editGame(${x.id})">ویرایش</button>
+   <button class="btn" onclick="deleteGame(${x.id})">حذف</button>
+  </div>`).join("")}</div>
+ <hr style="border-color:var(--border);margin:25px 0">
+ <h3>تغییر رمز مدیریت</h3>
+ <form class="form" onsubmit="changePassword(event)">
+  <input id="oldPassword" type="password" placeholder="رمز فعلی" required>
+  <input id="newPassword" type="password" placeholder="رمز جدید، حداقل ۸ کاراکتر" minlength="8" required>
+  <button class="btn">تغییر رمز</button>
+ </form>
+ <hr style="border-color:var(--border);margin:25px 0">
+ <h3>پشتیبان‌گیری</h3>
+ <button class="btn" onclick="backup()">دانلود نسخه پشتیبان</button>
+ <button class="btn" onclick="document.getElementById('restoreFile').click()">بازیابی پشتیبان</button>
+ <input id="restoreFile" type="file" accept=".json" hidden onchange="restoreBackup(event)">
+ `;
+}
+function addGame(e){
+ e.preventDefault();
+ const name=document.getElementById("newName").value.trim();
+ const year=Number(document.getElementById("newYear").value);
+ if(!name||!year)return;
+ games.push({
+  id:Math.max(0,...games.map(x=>x.id))+1,
+  name,year,
+  genre:document.getElementById("newGenre").value,
+  platform:document.getElementById("newPlatform").value,
+  description:document.getElementById("newDescription").value.trim()
+ });
+ save("gg_games",games);
+ renderAdmin();renderGames();
+ alert("بازی اضافه شد.");
+}
+function deleteGame(id){
+ if(!confirm("این بازی حذف شود؟"))return;
+ games=games.filter(x=>x.id!==id);
+ delete reviews[id];
+ favorites=favorites.filter(x=>x!==id);
+ save("gg_games",games);save("gg_reviews",reviews);save("gg_favorites",favorites);
+ renderAdmin();renderGames();
+}
+function editGame(id){
+ const game=games.find(x=>x.id===id);
+ if(!game)return;
+ const name=prompt("نام بازی:",game.name);
+ if(name===null)return;
+ const description=prompt("توضیحات بازی:",game.description);
+ if(description===null)return;
+ game.name=name.trim()||game.name;
+ game.description=description.trim();
+ save("gg_games",games);
+ renderAdmin();renderGames();
+}
+function changePassword(e){
+ e.preventDefault();
+ const oldPass=document.getElementById("oldPassword").value;
+ const newPass=document.getElementById("newPassword").value;
+ const current=localStorage.getItem("gg_admin_password")||"godgame123";
+ if(oldPass!==current){alert("رمز فعلی اشتباه است.");return;}
+ localStorage.setItem("gg_admin_password",newPass);
+ alert("رمز تغییر کرد.");
+ renderAdmin();
+}
+function backup(){
+ const data={games,favorites,reviews,user};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="god-game-backup.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+function restoreBackup(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data.games))throw new Error();
+   games=data.games;
+   favorites=Array.isArray(data.favorites)?data.favorites:[];
+   reviews=data.reviews&&typeof data.reviews==="object"?data.reviews:{};
+   user=data.user||null;
+   save("gg_games",games);save("gg_favorites",favorites);
+   save("gg_reviews",reviews);save("gg_user",user);
+   renderAdmin();renderGames();
+   alert("اطلاعات بازیابی شد.");
+  }catch(e){alert("فایل پشتیبان معتبر نیست.");}
+ };
+ reader.readAsText(file);
+}
+function toggleLanguage(){
+ language=language==="fa"?"en":"fa";
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==="fa"?"rtl":"ltr";
+ document.querySelector(".hero h1").innerHTML=language==="fa"
+  ?"به دنیای <strong>GOD GAME</strong> خوش آمدی"
+  :"Welcome to <strong>GOD GAME</strong>";
+ document.querySelector(".hero p").textContent=language==="fa"
+  ?"مرجع معرفی، بررسی و امتیازدهی بازی‌های ویدیویی؛ بازی موردعلاقه‌ات را پیدا کن و تجربه‌ات را با دیگران به اشتراک بگذار."
+  :"Discover, review and rate video games. Find your favorite games and share your experience.";
+}
+window.addEventListener("popstate",()=>{
+ const match=location.hash.match(/^#game=(\d+)$/);
+ if(match)showDetail(Number(match[1]));
+ else showSection("home");
 });
-
-window.addEventListener("hashchange", renderRoute);
-
-setupFilters();
-renderRoute();
+renderGames();
+const initialRoute=location.hash.match(/^#game=(\d+)$/);
+if(initialRoute)showDetail(Number(initialRoute[1]));
 </script>
 </body>
 </html>
