@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://batmaan1.github.io/god-game/sitemap.xml
