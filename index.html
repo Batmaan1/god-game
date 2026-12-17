@@ -3,163 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090914">
-<meta name="description" content="GOD GAME - Discover games from around the world.">
+<meta name="theme-color" content="#09090d">
 <title>GOD GAME | دنیای بازی‌ها</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+:root{--bg:#09090d;--panel:#14141c;--panel2:#1b1b25;--red:#ed2638;--text:#f4f4f7;--muted:#a3a3b2;--line:#292936}
 *{box-sizing:border-box}
-body{margin:0;background:#090914;color:#fff;font-family:Vazirmatn,sans-serif}
-header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#11111f;border-bottom:1px solid #29223e;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:800;color:#b77aff}
-.logo span{color:#00e5ff}
-nav{display:flex;gap:22px}
-nav a{color:#ddd;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:0;border-radius:9px;padding:10px 17px;color:white;background:linear-gradient(120deg,#883cff,#485cff)}
-.hero{text-align:center;padding:85px 15px;background:radial-gradient(ellipse at center,#402064,#121022 55%,#090914)}
-.hero h1{font-size:clamp(34px,6vw,60px);margin:0}
-.hero h1 span{color:#ae74ff;text-shadow:0 0 25px #913cff}
-.hero p{color:#c1b5d7}
-.search{display:flex;max-width:550px;margin:25px auto;background:#1b1930;border:1px solid #6842a0;border-radius:12px;padding:5px}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px;font:inherit}
-main{padding:35px 6%}
-h2{font-size:25px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.filters button{background:#201b31;border:1px solid #39304e}
-.filters button.active{background:#8242d9}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.card{background:#151525;border:1px solid #302641;border-radius:15px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#a45bff;box-shadow:0 0 20px #933cff30}
-.card img{width:100%;height:155px;object-fit:cover;background:#252038}
-.info{padding:14px}
-.info h3{margin:0 0 9px;font-size:17px}
-.meta{font-size:12px;color:#aaa}
-.favorite{margin-top:12px;background:#29213b;width:100%}
-footer{text-align:center;padding:35px;background:#11111e;color:#aaa;margin-top:40px}
-.empty{text-align:center;color:#aaa;padding:35px}
-@media(max-width:650px){nav{display:none}header{padding:0 4%}main{padding:25px 4%}}
+body{margin:0;background:radial-gradient(circle at 80% -10%,#351019 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#09090deF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px}
+.logo span{color:var(--red)}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--red);color:white;font-weight:bold}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}
+main{max-width:1200px;margin:auto;padding:28px 20px 60px}
+.hero{padding:36px 28px;border:1px solid #52202a;border-radius:20px;background:linear-gradient(120deg,#281018,#17131a 55%,#111119);margin-bottom:24px}
+.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 12px}
+.hero h1 span{color:var(--red)}
+.hero p{color:#c6c3cd;line-height:1.9;margin:0;max-width:750px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stat{background:#ffffff0b;border:1px solid #ffffff16;padding:9px 13px;border-radius:10px;color:#ddd}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:20px 0}
+input,select{width:100%;padding:13px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--red)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 14px}
+.section-head h2{font-size:21px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.game:hover{transform:translateY(-4px);border-color:#84303b}
+.cover{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#242431,#401722);position:relative}
+.cover small{position:absolute;bottom:10px;right:12px;font-size:11px;color:#fff;background:#0008;padding:5px 8px;border-radius:20px}
+.info{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{margin:0;font-size:16px}
+.meta{color:var(--muted);font-size:12px;line-height:1.7}
+.desc{color:#d0ced8;font-size:12px;line-height:1.8;flex:1}
+.actions{display:flex;gap:8px;margin-top:5px}
+.actions button{flex:1;padding:9px;font-size:12px}
+.actions .fav{flex:0 0 40px;background:#29212a}
+.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:25px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.dialog{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-height:85vh;overflow:auto}
+.dialog h2{margin-top:0}
+.dialog p{line-height:2;color:#d0ced8}
+.close{float:left;background:var(--panel2)}
+.notice{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.9}
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls{grid-template-columns:1fr 1fr}
+.controls input{grid-column:1/-1}
+}
+@media(max-width:560px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cover{height:115px}
+.hero{padding:25px 18px}
+.nav{padding:13px}
+.logo{font-size:21px}
+.controls{grid-template-columns:1fr}
+.controls input{grid-column:auto}
+.section-head{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">GOD <span>GAME</span></div>
- <nav>
-  <a href="#">خانه</a>
-  <a href="#games">بازی‌ها</a>
-  <a href="#about">درباره ما</a>
- </nav>
- <button onclick="toggleLanguage()" id="langBtn">English</button>
+<div class="nav">
+<div class="logo">GOD <span>GAME</span></div>
+<button class="secondary" id="langBtn">English</button>
+</div>
 </header>
 
+<main>
 <section class="hero">
- <h1 id="heroTitle">به دنیای <span>GOD GAME</span> خوش آمدی</h1>
- <p id="heroDesc">تمام بازی‌های جهان، در یک دنیای بی‌نهایت</p>
- <div class="search">
-  <input id="search" placeholder="نام بازی را جستجو کن..." oninput="render()">
-  <button onclick="render()" id="searchBtn">جستجو</button>
- </div>
+<h1 id="heroTitle">به دنیای <span>GOD GAME</span> خوش آمدی</h1>
+<p id="heroText">مرجع معرفی بازی‌های ویدیویی؛ بازی موردعلاقه‌ات را جست‌وجو کن، پلتفرم و سبک آن را ببین و اطلاعاتش را بخوان.</p>
+<div class="stats">
+<div class="stat"><b id="count">0</b> <span id="gamesLabel">بازی ثبت‌شده</span></div>
+<div class="stat" id="offlineLabel">بدون نیاز به اینترنت برای نمایش اطلاعات</div>
+</div>
 </section>
 
-<main id="games">
- <h2 id="sectionTitle">🔥 کشف دنیای بازی‌ها</h2>
- <div class="filters" id="filters"></div>
- <div class="games" id="gameList"></div>
+<div class="section-head">
+<h2 id="listTitle">کتابخانه بازی‌ها</h2>
+<button class="secondary" id="favOnly">♡ علاقه‌مندی‌ها</button>
+</div>
+
+<section class="controls">
+<input id="search" placeholder="نام بازی را جست‌وجو کن...">
+<select id="platform"><option value="">همه پلتفرم‌ها</option></select>
+<select id="genre"><option value="">همه سبک‌ها</option></select>
+<button id="reset" class="secondary">پاک کردن فیلترها</button>
+</section>
+
+<section class="grid" id="games"></section>
+
+<p class="notice" id="note">این نسخه از بانک اطلاعاتی داخلی استفاده می‌کند. برای افزودن بازی جدید، آرایه GAMES را در فایل index.html ویرایش کن. اطلاعات و جست‌وجو بدون اتصال به RAWG کار می‌کنند.</p>
 </main>
 
-<footer id="about">
- <h2>GOD GAME</h2>
- <p id="footerText">دنیای بازی‌ها، بدون مرز.</p>
- <p>© 2026 GOD GAME</p>
-</footer>
+<footer>© GOD GAME — ساخته‌شده برای گیمرها</footer>
+
+<div class="modal" id="modal">
+<div class="dialog">
+<button class="close secondary" id="close">✕</button>
+<div id="detail"></div>
+</div>
+</div>
 
 <script>
-const games=[
- {name:"Grand Theft Auto V",genre:"Action",platform:"PC",year:2013,img:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"},
- {name:"Cyberpunk 2077",genre:"RPG",platform:"PC",year:2020,img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"},
- {name:"Elden Ring",genre:"RPG",platform:"PC",year:2022,img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"},
- {name:"Red Dead Redemption 2",genre:"Adventure",platform:"PC",year:2019,img:"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"},
- {name:"Counter-Strike 2",genre:"Action",platform:"PC",year:2023,img:"https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"},
- {name:"PUBG: BATTLEGROUNDS",genre:"Action",platform:"PC",year:2017,img:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"}
+/* بانک اطلاعاتی داخلی GOD GAME */
+const GAMES = [
+{id:1,fa:"کال آو دیوتی: وارزون",en:"Call of Duty: Warzone",platforms:["PC","PlayStation","Xbox"],genre:"بتل رویال",year:2020,icon:"🎯",desc:"یک تجربه رایگان بتل رویال با نبردهای گسترده و رقابت آنلاین."},
+{id:2,fa:"ماینکرفت",en:"Minecraft",platforms:["PC","Mobile","PlayStation","Xbox","Nintendo"],genre:"سندباکس",year:2011,icon:"⛏️",desc:"جهانی بلوکی برای ساخت‌وساز، اکتشاف و بقا با آزادی عمل فراوان."},
+{id:3,fa:"جی‌تی‌ای ۵",en:"Grand Theft Auto V",platforms:["PC","PlayStation","Xbox"],genre:"جهان‌باز",year:2013,icon:"🚘",desc:"ماجراجویی جهان‌باز در شهر لس‌سانتوس با داستان چندشخصیتی."},
+{id:4,fa:"رد دد ردمپشن ۲",en:"Red Dead Redemption 2",platforms:["PC","PlayStation","Xbox"],genre:"ماجراجویی",year:2018,icon:"🤠",desc:"داستانی سینمایی در غرب وحشی با دنیایی گسترده و پرجزئیات."},
+{id:5,fa:"فورتنایت",en:"Fortnite",platforms:["PC","PlayStation","Xbox","Nintendo","Mobile"],genre:"بتل رویال",year:2017,icon:"🏝️",desc:"بازی آنلاین رقابتی با حالت‌های متنوع، ساخت‌وساز و رویدادهای زنده."},
+{id:6,fa:"کال آو دیوتی موبایل",en:"Call of Duty: Mobile",platforms:["Mobile"],genre:"شوتر",year:2019,icon:"🔫",desc:"تجربه کال آو دیوتی روی موبایل با مولتی‌پلیر و بتل رویال."},
+{id:7,fa:"الدن رینگ",en:"Elden Ring",platforms:["PC","PlayStation","Xbox"],genre:"نقش‌آفرینی",year:2022,icon:"⚔️",desc:"نقش‌آفرینی اکشن در جهانی فانتزی، اسرارآمیز و چالش‌برانگیز."},
+{id:8,fa:"فیفا ۲۵",en:"EA SPORTS FC 25",platforms:["PC","PlayStation","Xbox","Nintendo"],genre:"ورزشی",year:2024,icon:"⚽",desc:"شبیه‌ساز فوتبال با تیم‌ها، مسابقات و حالت‌های متنوع."},
+{id:9,fa:"رزیدنت اویل ۴",en:"Resident Evil 4",platforms:["PC","PlayStation","Xbox"],genre:"ترسناک",year:2023,icon:"🧟",desc:"بازسازی بازی ترسناک و اکشن محبوب با گرافیک مدرن."},
+{id:10,fa:"سایبرپانک ۲۰۷۷",en:"Cyberpunk 2077",platforms:["PC","PlayStation","Xbox"],genre:"نقش‌آفرینی",year:2020,icon:"🌆",desc:"ماجراجویی نقش‌آفرینی در شهر آینده‌نگر نایت‌سیتی."},
+{id:11,fa:"فورزا هورایزن ۵",en:"Forza Horizon 5",platforms:["PC","Xbox"],genre:"مسابقه‌ای",year:2021,icon:"🏎️",desc:"بازی رانندگی جهان‌باز با خودروهای متنوع و مناظر مکزیک."},
+{id:12,fa:"لست آو آس پارت ۱",en:"The Last of Us Part I",platforms:["PC","PlayStation"],genre:"ماجراجویی",year:2022,icon:"🍃",desc:"داستانی احساسی در جهانی پساآخرالزمانی."},
+{id:13,fa:"اپکس لجندز",en:"Apex Legends",platforms:["PC","PlayStation","Xbox","Nintendo"],genre:"بتل رویال",year:2019,icon:"🛡️",desc:"شوتر قهرمان‌محور و سریع با شخصیت‌ها و توانایی‌های منحصربه‌فرد."},
+{id:14,fa:"روبلوکس",en:"Roblox",platforms:["PC","Mobile","Xbox"],genre:"سندباکس",year:2006,icon:"🧩",desc:"پلتفرمی برای تجربه و ساخت میلیون‌ها بازی ساخته‌شده توسط کاربران."},
+{id:15,fa:"هاگوارتز لگسی",en:"Hogwarts Legacy",platforms:["PC","PlayStation","Xbox","Nintendo"],genre:"ماجراجویی",year:2023,icon:"🪄",desc:"ماجراجویی جهان‌باز در دنیای جادوگری هری پاتر."},
+{id:16,fa:"سوپر ماریو اودیسه",en:"Super Mario Odyssey",platforms:["Nintendo"],genre:"پلتفرمر",year:2017,icon:"🍄",desc:"ماجراجویی سه‌بعدی ماریو در دنیاهای رنگارنگ و خلاقانه."},
+{id:17,fa:"گوست آو سوشیما",en:"Ghost of Tsushima",platforms:["PC","PlayStation"],genre:"اکشن",year:2020,icon:"⛩️",desc:"داستان یک سامورایی در جزیره سوشیما با مبارزات شمشیری."},
+{id:18,fa:"اورواچ ۲",en:"Overwatch 2",platforms:["PC","PlayStation","Xbox","Nintendo"],genre:"شوتر",year:2022,icon:"🦾",desc:"شوتر تیمی قهرمان‌محور با شخصیت‌ها و نقش‌های مختلف."},
+{id:19,fa:"استاردیو ولی",en:"Stardew Valley",platforms:["PC","Mobile","PlayStation","Xbox","Nintendo"],genre:"شبیه‌سازی",year:2016,icon:"🌻",desc:"شبیه‌ساز آرامش‌بخش مزرعه‌داری، دوستی و زندگی روستایی."},
+{id:20,fa:"اساسینز کرید والهالا",en:"Assassin's Creed Valhalla",platforms:["PC","PlayStation","Xbox"],genre:"اکشن",year:2020,icon:"🪓",desc:"ماجراجویی تاریخی در عصر وایکینگ‌ها با اکتشاف و نبرد."}
 ];
 
-let english=false;
-let category="All";
-let favorites=JSON.parse(localStorage.getItem("godgame-favorites")||"[]");
+let lang="fa",onlyFav=false;
+const favs=new Set(JSON.parse(localStorage.getItem("godgame-favs")||"[]"));
+const $=id=>document.getElementById(id);
+const isEn=()=>lang==="en";
+function title(g){return isEn()?g.en:g.fa}
 
-const categories=["All","Action","RPG","Adventure","PC"];
-const translations={
- All:"همه بازی‌ها",Action:"اکشن",RPG:"نقش‌آفرینی",
- Adventure:"ماجراجویی",PC:"کامپیوتر"
-};
-
-function toggleLanguage(){
- english=!english;
- document.documentElement.lang=english?"en":"fa";
- document.documentElement.dir=english?"ltr":"rtl";
- document.getElementById("langBtn").textContent=english?"فارسی":"English";
- document.getElementById("heroTitle").innerHTML=english
- ?'WELCOME TO <span>GOD GAME</span>'
- :'به دنیای <span>GOD GAME</span> خوش آمدی';
- document.getElementById("heroDesc").textContent=english
- ?"All games from around the world in one place"
- :"تمام بازی‌های جهان، در یک دنیای بی‌نهایت";
- document.getElementById("search").placeholder=english?"Search games...":"نام بازی را جستجو کن...";
- document.getElementById("searchBtn").textContent=english?"Search":"جستجو";
- document.getElementById("sectionTitle").textContent=english?"🔥 Discover Games":"🔥 کشف دنیای بازی‌ها";
- document.getElementById("footerText").textContent=english?"Games without borders.":"دنیای بازی‌ها، بدون مرز.";
- render();
-}
-
-function setCategory(c){category=c;render()}
-
-function favorite(name){
- favorites=favorites.includes(name)
- ?favorites.filter(x=>x!==name):[...favorites,name];
- localStorage.setItem("godgame-favorites",JSON.stringify(favorites));
- render();
+function setupFilters(){
+const platforms=[...new Set(GAMES.flatMap(g=>g.platforms))].sort();
+const genres=[...new Set(GAMES.map(g=>g.genre))].sort();
+$("platform").innerHTML=`<option value="">${isEn()?"All platforms":"همه پلتفرم‌ها"}</option>`+platforms.map(x=>`<option>${x}</option>`).join("");
+$("genre").innerHTML=`<option value="">${isEn()?"All genres":"همه سبک‌ها"}</option>`+genres.map(x=>`<option>${x}</option>`).join("");
 }
 
 function render(){
- const query=document.getElementById("search").value.trim().toLowerCase();
- const filtered=games.filter(g=>{
-  const matchCategory=category==="All"||g.genre===category||g.platform===category;
-  return matchCategory&&g.name.toLowerCase().includes(query);
- });
-
- document.getElementById("filters").innerHTML=categories.map(c=>
- `<button class="${category===c?'active':''}" onclick="setCategory('${c}')">${english?c:translations[c]}</button>`
- ).join("");
-
- const list=document.getElementById("gameList");
- list.replaceChildren();
-
- if(!filtered.length){
-  list.innerHTML=`<p class="empty">${english?"No games found":"بازی‌ای پیدا نشد."}</p>`;
-  return;
- }
-
- filtered.forEach(g=>{
-  const card=document.createElement("article");
-  card.className="card";
-  const img=document.createElement("img");
-  img.src=g.img;img.alt=g.name;img.loading="lazy";
-  img.onerror=()=>{img.style.display="none"};
-  const info=document.createElement("div");
-  info.className="info";
-  const title=document.createElement("h3");
-  title.textContent=g.name;
-  const meta=document.createElement("div");
-  meta.className="meta";
-  meta.textContent=`${g.genre} • ${g.platform} • ${g.year}`;
-  const btn=document.createElement("button");
-  btn.className="favorite";
-  btn.textContent=(favorites.includes(g.name)?"♥ ":"♡ ")+(english?"Favorite":"علاقه‌مندی");
-  btn.onclick=()=>favorite(g.name);
-  info.append(title,meta,btn);
-  card.append(img,info);
-  list.append(card);
- });
+const q=$("search").value.trim().toLowerCase(),p=$("platform").value,g=$("genre").value;
+const list=GAMES.filter(x=>(!onlyFav||favs.has(x.id))&&(!p||x.platforms.includes(p))&&(!g||x.genre===g)&&(!q||[x.fa,x.en,x.genre,...x.platforms].join(" ").toLowerCase().includes(q)));
+$("count").textContent=GAMES.length;
+$("games").innerHTML=list.length?list.map(x=>`
+<article class="game">
+<div class="cover">${x.icon}<small>${x.year}</small></div>
+<div class="info">
+<h3>${title(x)}</h3>
+<div class="meta">${x.platforms.join(" • ")}<br>${x.genre}</div>
+<div class="desc">${x.desc}</div>
+<div class="actions">
+<button onclick="showDetail(${x.id})">${isEn()?"Details":"جزئیات"}</button>
+<button class="fav" onclick="toggleFav(${x.id})">${favs.has(x.id)?"♥":"♡"}</button>
+</div>
+</div>
+</article>`).join(""):`<div class="empty">${isEn()?"No games found.":"بازی‌ای با این مشخصات پیدا نشد."}</div>`;
+$("favOnly").textContent=onlyFav?(isEn()?"Show all games":"نمایش همه بازی‌ها"):(isEn()?"♡ Favorites":"♡ علاقه‌مندی‌ها");
 }
+
+function toggleFav(id){
+favs.has(id)?favs.delete(id):favs.add(id);
+localStorage.setItem("godgame-favs",JSON.stringify([...favs]));
+render();
+}
+
+function showDetail(id){
+const x=GAMES.find(a=>a.id===id);
+$("detail").innerHTML=`
+<h2>${title(x)}</h2>
+<p>${x.desc}</p>
+<p><b>${isEn()?"Release year:":"سال انتشار:"}</b> ${x.year}</p>
+<p><b>${isEn()?"Platforms:":"پلتفرم‌ها:"}</b> ${x.platforms.join("، ")}</p>
+<p><b>${isEn()?"Genre:":"سبک:"}</b> ${x.genre}</p>`;
+$("modal").classList.add("show");
+}
+
+$("close").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+
+["search","platform","genre"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+
+$("favOnly").onclick=()=>{onlyFav=!onlyFav;render()};
+$("reset").onclick=()=>{
+$("search").value="";
+$("platform").value="";
+$("genre").value="";
+onlyFav=false;
+render();
+};
+
+$("langBtn").onclick=()=>{
+lang=isEn()?"fa":"en";
+document.documentElement.lang=lang;
+document.documentElement.dir=isEn()?"ltr":"rtl";
+$("langBtn").textContent=isEn()?"فارسی":"English";
+$("heroTitle").innerHTML=isEn()?'Welcome to <span>GOD GAME</span>':'به دنیای <span>GOD GAME</span> خوش آمدی';
+$("heroText").textContent=isEn()?"Your video game directory. Search games, explore platforms and genres, and read game information.":"مرجع معرفی بازی‌های ویدیویی؛ بازی موردعلاقه‌ات را جست‌وجو کن، پلتفرم و سبک آن را ببین و اطلاعاتش را بخوان.";
+$("gamesLabel").textContent=isEn()?"games in database":"بازی ثبت‌شده";
+$("offlineLabel").textContent=isEn()?"Game information works offline":"بدون نیاز به اینترنت برای نمایش اطلاعات";
+$("listTitle").textContent=isEn()?"Game library":"کتابخانه بازی‌ها";
+$("search").placeholder=isEn()?"Search games...":"نام بازی را جست‌وجو کن...";
+$("reset").textContent=isEn()?"Reset filters":"پاک کردن فیلترها";
+$("note").textContent=isEn()?"This version uses a built-in database. Add more entries to the GAMES array in index.html. Search and game information work without RAWG.":"این نسخه از بانک اطلاعاتی داخلی استفاده می‌کند. برای افزودن بازی جدید، آرایه GAMES را در فایل index.html ویرایش کن. اطلاعات و جست‌وجو بدون اتصال به RAWG کار می‌کنند.";
+setupFilters();
+render();
+};
+
+setupFilters();
 render();
 </script>
 </body>
